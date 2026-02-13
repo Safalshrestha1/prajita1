@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Will You Be My Valentine?</title>
+        <style>
+        body {
+            background: pink;
+            text-align: center;
+            font-family: Arial;
+            padding-top: 100px;
+        }
+
+        h1 {
+            color: red;
+            font-size: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin: 20px;
+        }
+
+        #yesBtn {
+            background: red;
+            color: white;
+        }
+
+        #noBtn {
+            background: black;
+            color: white;
+            position: absolute;
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <h1>Will You Be My Valentine? 💖</h1>
+
+        <button id="yesBtn" onclick="openNext()">YES 💍</button>
+        <button id="noBtn" onmouseover="moveNo()">NO 😏</button>
+
+        <script>
+function openNext() {
+    window.location.href = "love.html"; // next page
+}
+
+function moveNo() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+    document.getElementById("noBtn").style.left = x + "px";
+    document.getElementById("noBtn").style.top = y + "px";
+}
+</script>
+
+    </body>
+</html>

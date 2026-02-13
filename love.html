@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Love For You 💖</title>
+        <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+            background: #2c001e;
+        }
+
+        /* Envelope */
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #ff4d6d;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 15px;
+            cursor: pointer;
+            perspective: 1000px;
+            z-index: 999;
+        }
+
+        .flap {
+            width: 100%;
+            height: 100px;
+            background: #ff1a40;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            transition: transform 1s ease-in-out;
+            z-index: 2;
+        }
+
+        .envelope.open .flap {
+            transform: rotateX(-180deg);
+        }
+
+        /* Hidden content until envelope opens */
+        #content {
+            opacity: 0;
+            transition: opacity 1s;
+        }
+
+        body.showContent #content {
+            opacity: 1;
+        }
+
+        body.showContent {
+            overflow: hidden;
+        }
+
+        /* Love page content */
+        h1 {
+            font-size: 50px;
+            color: red;
+            text-shadow: 0 0 10px red;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .name {
+            font-size: 40px;
+            color: hotpink;
+            text-shadow: 0 0 20px pink, 0 0 40px red;
+            text-align: center;
+        }
+
+        #typing {
+            font-size: 26px;
+            color: white;
+            margin-top: 20px;
+            font-weight: bold;
+            text-align: center;
+            min-height: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: pink;
+            font-size: 28px;
+            margin-top: 30px;
+        }
+
+        .gallery-container {
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 900px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+            border: 3px solid pink;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px red;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: 0;
+            color: red;
+            font-size: 18px;
+            animation: floatUp 6s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { bottom: 0; opacity: 1; }
+            100% { bottom: 100vh; opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            font-size: 20px;
+            color: white;
+            margin-bottom: 20px;
+        }
+    </style>
+    </head>
+
+    <body>
+
+        <!-- Envelope -->
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+            <div class="flap"></div>
+        </div>
+
+        <!-- Hidden Content -->
+        <div id="content">
+            <h1>💖 She Said YES! 💖</h1>
+            <div class="name">My Love ❤️</div>
+            <div id="typing"></div>
+
+            <h2>📸 My queen</h2>
+            <div class="gallery-container">
+                <div class="gallery">
+                    <img src="a.jpg">
+                    <img src="b.jpg">
+                    <img src="c.jpg">
+                    <img src="d.jpg">
+                    <img src="e.jpg">
+                    <img src="f.jpg">
+                    <img src="g.jpg">
+                    <img src="h.jpg">
+
+                </div>
+            </div>
+
+            <footer>
+                From: Safal 💌 <br>
+                Forever Yours ❤️
+            </footer>
+
+            <audio autoplay loop>
+                <source src="love.mp3" type="audio/mp3">
+            </audio>
+        </div>
+
+        <script>
+// Envelope opens instantly
+function openEnvelope() {
+    const envelope = document.getElementById('envelope');
+    const content = document.getElementById('content');
+
+    // Show content immediately
+    content.style.opacity = '1';
+    document.body.classList.add('showContent');
+
+    // Animate flap
+    envelope.classList.add('open');
+
+    // Remove envelope immediately to avoid blocking
+    envelope.style.display = 'none';
+}
+
+// Continuous typing effect
+let text = "You are my queen 👑 I love you forever 💕 Happy Valentine’s Day my baby 🌹 ";
+let i = 0;
+
+function typeEffect() {
+    document.getElementById("typing").innerHTML = text.substring(0, i);
+    i++;
+    if (i > text.length) i = 0;
+    setTimeout(typeEffect, 80);
+}
+typeEffect();
+
+// Floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}, 300);
+</script>
+
+    </body>
+</html>
